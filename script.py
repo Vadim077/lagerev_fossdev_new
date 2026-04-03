@@ -10,3 +10,7 @@ def devide(a, b):
         raise ValueError("Could not devide lists") 
 
     return a / b
+
+def substruct(a, b):
+    result = a.replace(b, "")
+    return result
