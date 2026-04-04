@@ -12,7 +12,7 @@
 # [DONE] Тестовые функции должны тестировать логические блоки
 # Тесты должны покрывать "кластеры" входных параметров
 # [DONE] Тесты должны обнаруживать новые ошибки (pescicide paradox)
-# Тесты покрывают как успешные так и ошибочные кейсы
+# [DONE] Тесты покрывают как успешные так и ошибочные кейсы
 
 
 from math_demo import (
@@ -86,6 +86,13 @@ def test_tax_caculator():
     print("Test UNBUGGED TAX CALCULATOR PASSED")
     assert calculate_tax(2.34) == 0.35 # 0.351
 
+def test_negative_income():
+    try:
+        calculate_tax(-100)
+        print("Test NEGATIVE INCOME FAILED")
+    except ValueError as e:
+        print("Test NEGATIVE INCOME PASSED")
+
 if __name__ == "__main__":
     test_addition()
     test_addition_with_bug()
@@ -95,3 +102,4 @@ if __name__ == "__main__":
     test_addition_commutative()
     test_tax_caculator_pesticide()
     test_tax_caculator()
+    test_negative_income()
