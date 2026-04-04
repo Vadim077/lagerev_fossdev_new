@@ -3,9 +3,11 @@
 #TODO make it with `clearpip install -e .`
 #in project root_dir after setup.py defined
 
-# Ранее тестирование позволяет съэкономить время позднее
-# Тесты показывают наличие ошибок, а не их отсутвие 
-# Тесты не должны дублировать логику тестируемого кода
+# [DONE] Ранее тестирование позволяет съэкономить время позднее
+# [DONE] Тесты показывают наличие ошибок, а не их отсутвие 
+# [DONE] Тесты не должны дублировать логику тестируемого кода
+# и не делать предположений о внутреннем устройстве кода
+
 # Тесты не должны использовать ВСЕ наборы входных параметров
 # Тесты должны покрывать "кластеры" входных параметров
 # Тесты должны обнаруживать новые ошибки (pescicide paradox)
@@ -32,7 +34,11 @@ def test_addition_with_bug():
     # finally we found data that make test reliable
     # assert add_with_bug(7, 6) == 13 # will fail here
 
+def test_addition_duplicate():
+    assert add(6, 7) == 6 + 7 
+    print("Test DUPLICATE ADDITION PASSED")
 
 if __name__ == "__main__":
     test_addition()
     test_addition_with_bug()
+    test_addition_duplicate()
