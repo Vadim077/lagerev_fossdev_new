@@ -4,7 +4,7 @@ PIP = $(VENV)/Scripts/pip
 MYPY = $(VENV)/Scripts/mypy
 BLACK = $(VENV)/Scripts/black
 
-.PHONY: setup run typecheck format
+.PHONY: setup run typecheck format check-requirements
 
 # Таргет для создания окружения и установки библиотек
 setup:
@@ -22,3 +22,7 @@ typecheck:
 # Проверка и автоматическое форматирование кода
 format:
 	$(BLACK) src/
+
+# Проверка зависимостей
+check-requirements:
+	$(PYTHON) scripts/check_deps.py
