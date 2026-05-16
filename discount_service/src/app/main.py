@@ -1,6 +1,6 @@
 from typing import Optional
 from fastapi import FastAPI
-from pydantic import BaseModel, Filed
+from pydantic import BaseModel, Field
 
 app = FastAPI(title="Discount Service")
 
@@ -25,7 +25,7 @@ def calculate_discount(request: DiscountRequest):
     percent = 0.0
     reason = 'No discount applied'
 
-    if request.promo_code == "STUDENT10":
+    if request.promocode == "STUDENT10":
         percent = 10.0
         reason = "Student promo code"
     
