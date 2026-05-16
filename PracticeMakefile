@@ -1,16 +1,18 @@
-create-structure:
-	mkdir src tests docs
-	touch README.md setup.py requirements.txt
+.DEFAULT_GOAL := help
+
+create-structure: ## Создать структуру папок проекта
+	mkdir -p src/app tests docs
+	touch README.md pyproject.toml
 	touch docs/DOMAIN.md
-	touch src/.gitkeep tests/.gitkeep
+	touch src/app/.gitkeep tests/.gitkeep
+	@echo "Structure created"
 
-install-dep:
-	pip install -r requirements.txt
+install: ## Установить зависимости через poetry
+	poetry install
 
-install:
-	pip install -e .
+test: ## Запустить тесты
+	poetry run pytest
 
-test-pytest:
-	python3 -m pytest
+lint: ## Проверить стиль кода
+	poetry run ruff check .
 
-test: install-dep install test-pytest
