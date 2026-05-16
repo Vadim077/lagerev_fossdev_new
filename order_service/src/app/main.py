@@ -87,7 +87,7 @@ async def fetch_product(product_id: str) -> ProductFromService:
     return ProductFromService.model_validate(response.json())
 
 async def fetch_discount(product_id: str, quantity: int, price: float, promo: Optional[str]) -> DiscountFromService:
-    url = f"{DISCOUNT_SERVICE_URL}/discounts/calculate"
+    url = f"{DISCOUNT_SERVICE_URL}/discount/calculate"
     payload = {
         "product_id": product_id,
         "quantity": quantity,
